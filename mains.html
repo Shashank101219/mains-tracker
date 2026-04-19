@@ -1,0 +1,600 @@
+Here is an HTML document that creates a Mains-focused tracker with 8 revisions, manual date entry, and a paper-wise structure for all GS papers.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>UPSC Mains Master Tracker | 8 Revisions + Dates | Paper-wise Syllabus</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+            background: #0b0f16;
+            color: #eef2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 1.9rem;
+            background: linear-gradient(135deg, #f5c542, #d4af37);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+        .sub {
+            text-align: center;
+            color: #9aaebf;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+        /* Paper Tabs */
+        .paper-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #262e3a;
+            padding-bottom: 12px;
+        }
+        .paper-btn {
+            background: #1a212b;
+            border: none;
+            color: #cbd5e6;
+            padding: 10px 22px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .paper-btn.active {
+            background: #2c5a3a;
+            color: #f9eec1;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        .paper-btn:hover:not(.active) {
+            background: #2a3340;
+        }
+        /* timeline helper */
+        .timeline-card {
+            background: #111822;
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 24px;
+            border: 1px solid #28303e;
+        }
+        .date-panel {
+            background: #0c111a;
+            padding: 12px 16px;
+            border-radius: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .date-panel input, .date-panel select {
+            background: #1a2530;
+            border: 1px solid #3e4a5a;
+            padding: 8px 14px;
+            border-radius: 30px;
+            color: #eef2f5;
+        }
+        .date-panel button {
+            background: #2c6e4f;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 30px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .info-badge {
+            background: #0f1620;
+            padding: 8px 14px;
+            border-radius: 28px;
+            font-size: 12px;
+            display: inline-block;
+        }
+        /* subject & topic cards */
+        .paper-section {
+            background: #111822;
+            border-radius: 24px;
+            margin-bottom: 28px;
+            overflow-x: auto;
+            border: 1px solid #26303e;
+        }
+        .paper-title {
+            background: #0c121c;
+            padding: 14px 20px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-bottom: 1px solid #2a3442;
+            color: #f0cf8a;
+        }
+        .subject-card {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #1e2834;
+        }
+        .subject-header {
+            background: #0e1621;
+            padding: 10px 18px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #c7e0f0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .topic-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+        }
+        th {
+            background: #0c111c;
+            padding: 10px 6px;
+            text-align: left;
+            border-bottom: 1px solid #293544;
+            color: #cbddee;
+        }
+        td {
+            padding: 8px 6px;
+            border-bottom: 1px solid #1b2532;
+            vertical-align: middle;
+        }
+        .topic-cell {
+            font-weight: 500;
+            color: #eaf0f8;
+        }
+        .rev-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+        }
+        .rev-chip, .first-chip, .mains-chip {
+            background: #1e2a36;
+            border-radius: 25px;
+            padding: 3px 8px;
+            font-size: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .rev-chip input, .first-chip input, .mains-chip input {
+            width: 14px;
+            height: 14px;
+            accent-color: #f5c542;
+            cursor: pointer;
+        }
+        .date-small {
+            display: inline-flex;
+            margin-left: 6px;
+        }
+        .date-small input {
+            background: #1a2632;
+            border: 1px solid #3e4e60;
+            border-radius: 20px;
+            padding: 2px 6px;
+            font-size: 10px;
+            color: #eef2f5;
+            width: 100px;
+        }
+        .progress-container {
+            background: #0f1620;
+            border-radius: 24px;
+            padding: 16px;
+            margin-top: 20px;
+        }
+        .progress-bar {
+            background: #2a3442;
+            border-radius: 30px;
+            height: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            background: #f5c542;
+            width: 0%;
+            height: 100%;
+            transition: width 0.2s;
+        }
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .reset-btn {
+            background: #2c1e1a;
+            border: 1px solid #c97e5a;
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: #f5bc9e;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: #6f7e91;
+            margin-top: 20px;
+        }
+        @media (max-width: 750px) {
+            .date-small input { width: 80px; }
+            .rev-chip { padding: 2px 5px; font-size: 9px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📚 UPSC Mains Master Tracker</h1>
+    <div class="sub">Paper-wise syllabus · 8 revisions · Manual dates for each topic</div>
+
+    <!-- Paper selector tabs -->
+    <div class="paper-tabs" id="paperTabsContainer">
+        <button class="paper-btn active" data-paper="GS1">🌍 GS Paper 1</button>
+        <button class="paper-btn" data-paper="GS2">⚖️ GS Paper 2 (Polity + Governance + IR)</button>
+        <button class="paper-btn" data-paper="GS3">📈 GS Paper 3 (Economy + SciTech + Environment)</button>
+        <button class="paper-btn" data-paper="GS4">🧠 GS Paper 4 (Ethics)</button>
+    </div>
+
+    <!-- global date helper -->
+    <div class="timeline-card">
+        <div class="date-panel">
+            <span>📅 Default date for empty fields:</span>
+            <input type="date" id="globalDefaultDate" value="2025-05-01">
+            <button id="applyGlobalDateBtn">Apply to empty dates (current paper)</button>
+            <span class="info-badge">✅ Each topic: 1st Reading + 8 Revisions + Mains answer</span>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; font-size:12px;">
+            <span>🔁 R1-R8 = spaced revisions</span>
+            <span>📅 click any date field to set custom target</span>
+            <span>💾 auto-saves locally</span>
+        </div>
+    </div>
+
+    <!-- dynamic content -->
+    <div id="trackerRoot"></div>
+
+    <div class="progress-container">
+        <div class="stats-row">
+            <div><strong>📊 Paper Progress:</strong> <span id="paperProgressPercent">0</span>%</div>
+            <button class="reset-btn" id="resetPaperBtn">🗑️ Reset Current Paper</button>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="paperProgressFill"></div></div>
+        <div id="progressDetail" style="margin-top: 8px; font-size: 12px;"></div>
+    </div>
+    <footer>UPSC Mains GS1, GS2, GS3, GS4 — 8 revision cycles per topic. Data stored in browser. Switch papers without losing progress.</footer>
+</div>
+
+<script>
+    // ======================== MAINS SYLLABUS (Paper-wise + Subjects) ========================
+    const MAINS_DATA = {
+        GS1: {
+            name: "GS Paper 1",
+            subjects: [
+                { name: "Indian Heritage & Culture", topics: ["Art forms (dance, music, theatre)", "Literature & architecture", "Indian philosophy", "Modern Indian painting"] },
+                { name: "History of India & World", topics: ["Ancient & Medieval India (society, culture)", "Modern Indian history (spectrum)", "World wars & industrial revolution", "Decolonization & Cold War"] },
+                { name: "Society & Social Justice", topics: ["Salient features of Indian society", "Poverty & deprivation", "Urbanization & migration", "Globalization & social changes"] },
+                { name: "Geography (Physical & Human)", topics: ["Geomorphic processes & landforms", "Climatology & oceanography", "Indian monsoon & agriculture", "Resource distribution & economic geography"] }
+            ]
+        },
+        GS2: {
+            name: "GS Paper 2 (Polity, Governance, IR)",
+            subjects: [
+                { name: "Indian Constitution", topics: ["Features, Preamble, FRs, DPSP, FD", "Amendment & basic structure", "Federalism & centre-state relations", "Emergency provisions"] },
+                { name: "Parliament & State Legislatures", topics: ["Parliamentary system, committees", "Legislative procedure & privileges", "Anti-defection law", "Judicial review & PIL"] },
+                { name: "Executive & Judiciary", topics: ["President, Governor, Council of Ministers", "Supreme Court & High Courts", "Tribunals & Lokpal", "Election Commission & CAG"] },
+                { name: "Governance & Social Justice", topics: ["E-governance, citizen charters", "RTI, statutory bodies (NCW, NHRC)", "Welfare schemes (SC/ST/OBC)", "Pressure groups & NGOs"] },
+                { name: "International Relations", topics: ["India's foreign policy (Neighborhood, Act East)", "Bilateral & multilateral groupings (UN, SCO, BRICS)", "Global governance & WTO", "Recent IR issues (Indo-Pacific, G20)"] }
+            ]
+        },
+        GS3: {
+            name: "GS Paper 3 (Economy, Environment, Security)",
+            subjects: [
+                { name: "Indian Economy & Development", topics: ["National income & inflation", "Monetary & fiscal policy (RBI, FRBM)", "Banking, NPAs, capital market", "Budgeting, GST, subsidies", "Agriculture (MSP, PDS, e-NAM)", "Industrial policy, PLI, MSME", "Infrastructure (energy, transport)", "Poverty, unemployment, inclusive growth"] },
+                { name: "Science & Technology", topics: ["Space tech (ISRO, Gaganyaan)", "Biotechnology & genetic engineering", "AI, robotics, quantum computing", "IPR & nanotechnology"] },
+                { name: "Environment & Ecology", topics: ["Biodiversity & conservation", "Climate change (mitigation & adaptation)", "Pollution & waste management", "Environmental laws & institutions"] },
+                { name: "Internal Security & Disaster Management", topics: ["Left wing extremism, terrorism", "Border & coastal security", "Cyber security & critical infrastructure", "Disaster management framework (NDMA)"] }
+            ]
+        },
+        GS4: {
+            name: "GS Paper 4 (Ethics, Integrity, Aptitude)",
+            subjects: [
+                { name: "Ethics & Human Values", topics: ["Essence of ethics, determinants of ethics", "Moral & political attitudes", "Aptitude & foundational values", "Emotional intelligence"] },
+                { name: "Ethics in Public Administration", topics: ["Accountability & integrity", "Code of conduct for civil servants", "Ethical dilemmas & conflict of interest", "Corporate governance & ethics"] },
+                { name: "Case Studies & Thinkers", topics: ["Philosophers (Aristotle, Kant, Gandhi)", "Case study framework", "Attitude & moral reasoning", "Probity in governance"] }
+            ]
+        }
+    };
+
+    // Storage
+    const STORAGE_KEY = "upsc_mains_paperwise_tracker_v3";
+    let trackerCache = {};   // { GS1: { topicKey: { first, firstDate, revs, mains, mainsDate } } }
+    let currentPaper = "GS1";
+
+    // Helper: build empty tracker for a paper
+    function buildEmptyPaperTracker(paperId) {
+        let tracker = {};
+        let idx = 0;
+        const subjects = MAINS_DATA[paperId].subjects;
+        for (let sub of subjects) {
+            for (let topic of sub.topics) {
+                let key = `${idx}::${topic}`;
+                tracker[key] = {
+                    first: false,
+                    firstDate: "",
+                    revs: [],
+                    mains: false,
+                    mainsDate: ""
+                };
+                let revArr = [];
+                for (let r=0; r<8; r++) revArr.push({ completed: false, date: "" });
+                tracker[key].revs = revArr;
+                idx++;
+            }
+        }
+        return tracker;
+    }
+
+    function loadAllTrackers() {
+        let saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try {
+                let parsed = JSON.parse(saved);
+                if (parsed && typeof parsed === "object") trackerCache = parsed;
+                else initAllPapers();
+            } catch(e) { initAllPapers(); }
+        } else {
+            initAllPapers();
+        }
+        // ensure each paper has all topics (in case syllabus expanded)
+        for (let p of ["GS1", "GS2", "GS3", "GS4"]) {
+            if (!trackerCache[p]) trackerCache[p] = buildEmptyPaperTracker(p);
+            else {
+                let fresh = buildEmptyPaperTracker(p);
+                for (let key in fresh) {
+                    if (!trackerCache[p][key]) trackerCache[p][key] = fresh[key];
+                    else {
+                        if (!trackerCache[p][key].revs || trackerCache[p][key].revs.length !== 8) trackerCache[p][key].revs = fresh[key].revs;
+                        if (trackerCache[p][key].firstDate === undefined) trackerCache[p][key].firstDate = "";
+                        if (trackerCache[p][key].mainsDate === undefined) trackerCache[p][key].mainsDate = "";
+                    }
+                }
+            }
+        }
+        saveTracker();
+    }
+
+    function initAllPapers() {
+        trackerCache = {};
+        for (let p of ["GS1", "GS2", "GS3", "GS4"]) {
+            trackerCache[p] = buildEmptyPaperTracker(p);
+        }
+    }
+
+    function saveTracker() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerCache));
+    }
+
+    function getCurrentPaperData() {
+        return trackerCache[currentPaper];
+    }
+
+    function renderCurrentPaper() {
+        const container = document.getElementById("trackerRoot");
+        if (!container) return;
+        const paper = currentPaper;
+        const data = getCurrentPaperData();
+        const subjects = MAINS_DATA[paper].subjects;
+        let html = "";
+        let globalTopicCounter = 0;
+
+        for (let sub of subjects) {
+            html += `<div class="paper-section">
+                        <div class="paper-title">📖 ${sub.name}</div>
+                        <div class="subject-card">
+                            <table class="topic-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:36%">📌 Topic (Mains)</th>
+                                        <th style="width:14%">📖 1st Reading + Date</th>
+                                        <th style="width:38%">🔄 8 Revisions (R1–R8) + custom date</th>
+                                        <th style="width:12%">✍️ Mains Answer + Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>`;
+            for (let topic of sub.topics) {
+                let key = `${globalTopicCounter}::${topic}`;
+                let entry = data[key];
+                if (!entry) {
+                    entry = { first: false, firstDate: "", revs: Array(8).fill({completed:false,date:""}), mains: false, mainsDate: "" };
+                    data[key] = entry;
+                }
+                while (entry.revs.length < 8) entry.revs.push({ completed: false, date: "" });
+                // first row
+                let firstChecked = entry.first ? "checked" : "";
+                let firstDateVal = entry.firstDate || "";
+                let firstHtml = `<div><label class="first-chip"><input type="checkbox" class="first-cb" data-key="${key}" ${firstChecked}> R0</label>
+                                 <div class="date-small"><input type="date" class="first-date" data-key="${key}" value="${firstDateVal}"></div></div>`;
+                // revisions
+                let revsHtml = `<div class="rev-group">`;
+                for (let r=0; r<8; r++) {
+                    let revChecked = entry.revs[r].completed ? "checked" : "";
+                    let revDateVal = entry.revs[r].date || "";
+                    revsHtml += `<div style="display:flex; flex-direction:column; align-items:center; margin:2px;">
+                                    <label class="rev-chip"><input type="checkbox" class="rev-cb" data-key="${key}" data-rev="${r}" ${revChecked}> R${r+1}</label>
+                                    <input type="date" class="rev-date" data-key="${key}" data-rev="${r}" value="${revDateVal}" style="width:90px; background:#1a2632; border-radius:16px; border:1px solid #3e4e60; color:#ddd; padding:2px 4px;">
+                                </div>`;
+                }
+                revsHtml += `</div>`;
+                let mainsChecked = entry.mains ? "checked" : "";
+                let mainsDateVal = entry.mainsDate || "";
+                let mainsHtml = `<div><label class="mains-chip"><input type="checkbox" class="mains-cb" data-key="${key}" ${mainsChecked}> Answer</label>
+                                <div class="date-small"><input type="date" class="mains-date" data-key="${key}" value="${mainsDateVal}"></div></div>`;
+                html += `<tr><td class="topic-cell">${escapeHtml(topic)}</td><td>${firstHtml}</td><td>${revsHtml}</td><td>${mainsHtml}</td></tr>`;
+                globalTopicCounter++;
+            }
+            html += `</tbody></table></div></div>`;
+        }
+        container.innerHTML = html;
+        attachPaperEvents();
+        updateProgressUI(currentPaper);
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function attachPaperEvents() {
+        // first reading
+        document.querySelectorAll(".first-cb").forEach(cb => {
+            cb.removeEventListener("change", handleFirstChange);
+            cb.addEventListener("change", handleFirstChange);
+        });
+        document.querySelectorAll(".first-date").forEach(inp => {
+            inp.removeEventListener("change", handleFirstDate);
+            inp.addEventListener("change", handleFirstDate);
+        });
+        // revisions
+        document.querySelectorAll(".rev-cb").forEach(cb => {
+            cb.removeEventListener("change", handleRevChange);
+            cb.addEventListener("change", handleRevChange);
+        });
+        document.querySelectorAll(".rev-date").forEach(inp => {
+            inp.removeEventListener("change", handleRevDate);
+            inp.addEventListener("change", handleRevDate);
+        });
+        // mains
+        document.querySelectorAll(".mains-cb").forEach(cb => {
+            cb.removeEventListener("change", handleMainsChange);
+            cb.addEventListener("change", handleMainsChange);
+        });
+        document.querySelectorAll(".mains-date").forEach(inp => {
+            inp.removeEventListener("change", handleMainsDate);
+            inp.addEventListener("change", handleMainsDate);
+        });
+    }
+
+    function handleFirstChange(e) {
+        let key = e.target.getAttribute("data-key");
+        let data = getCurrentPaperData();
+        if (data[key]) { data[key].first = e.target.checked; saveTracker(); renderCurrentPaper(); }
+    }
+    function handleFirstDate(e) {
+        let key = e.target.getAttribute("data-key");
+        let data = getCurrentPaperData();
+        if (data[key]) { data[key].firstDate = e.target.value; saveTracker(); }
+    }
+    function handleRevChange(e) {
+        let key = e.target.getAttribute("data-key");
+        let revIdx = parseInt(e.target.getAttribute("data-rev"));
+        let data = getCurrentPaperData();
+        if (data[key] && !isNaN(revIdx)) { data[key].revs[revIdx].completed = e.target.checked; saveTracker(); renderCurrentPaper(); }
+    }
+    function handleRevDate(e) {
+        let key = e.target.getAttribute("data-key");
+        let revIdx = parseInt(e.target.getAttribute("data-rev"));
+        let data = getCurrentPaperData();
+        if (data[key] && !isNaN(revIdx)) { data[key].revs[revIdx].date = e.target.value; saveTracker(); }
+    }
+    function handleMainsChange(e) {
+        let key = e.target.getAttribute("data-key");
+        let data = getCurrentPaperData();
+        if (data[key]) { data[key].mains = e.target.checked; saveTracker(); renderCurrentPaper(); }
+    }
+    function handleMainsDate(e) {
+        let key = e.target.getAttribute("data-key");
+        let data = getCurrentPaperData();
+        if (data[key]) { data[key].mainsDate = e.target.value; saveTracker(); }
+    }
+
+    function updateProgressUI(paperId) {
+        let data = trackerCache[paperId];
+        if (!data) return;
+        let totalTopics = 0;
+        for (let sub of MAINS_DATA[paperId].subjects) totalTopics += sub.topics.length;
+        let totalChecks = totalTopics * 10;
+        let completed = 0;
+        for (let key in data) {
+            let d = data[key];
+            if (d.first) completed++;
+            for (let r of d.revs) if (r.completed) completed++;
+            if (d.mains) completed++;
+        }
+        let percent = totalChecks === 0 ? 0 : Math.floor((completed / totalChecks) * 100);
+        document.getElementById("paperProgressPercent").innerText = percent;
+        document.getElementById("paperProgressFill").style.width = percent + "%";
+        document.getElementById("progressDetail").innerHTML = `✅ ${completed} of ${totalChecks} tasks done (1st read + 8 revs + mains) for ${MAINS_DATA[paperId].name}. Dates saved.`;
+    }
+
+    function resetCurrentPaper() {
+        if (confirm(`⚠️ Delete ALL progress for ${MAINS_DATA[currentPaper].name}? All checkboxes and custom dates will be erased.`)) {
+            trackerCache[currentPaper] = buildEmptyPaperTracker(currentPaper);
+            saveTracker();
+            renderCurrentPaper();
+            updateProgressUI(currentPaper);
+        }
+    }
+
+    function applyGlobalDateToPaper() {
+        let globalDate = document.getElementById("globalDefaultDate").value;
+        if (!globalDate) return;
+        let data = getCurrentPaperData();
+        let count = 0;
+        for (let key in data) {
+            if (!data[key].firstDate || data[key].firstDate === "") { data[key].firstDate = globalDate; count++; }
+            for (let r=0; r<8; r++) {
+                if (!data[key].revs[r].date || data[key].revs[r].date === "") { data[key].revs[r].date = globalDate; count++; }
+            }
+            if (!data[key].mainsDate || data[key].mainsDate === "") { data[key].mainsDate = globalDate; count++; }
+        }
+        if (count > 0) { saveTracker(); renderCurrentPaper(); alert(`Applied ${globalDate} to ${count} empty date fields in ${MAINS_DATA[currentPaper].name}.`); }
+        else alert("No empty date fields in current paper.");
+    }
+
+    function switchPaper(paperId) {
+        currentPaper = paperId;
+        document.querySelectorAll(".paper-btn").forEach(btn => {
+            if (btn.getAttribute("data-paper") === paperId) btn.classList.add("active");
+            else btn.classList.remove("active");
+        });
+        renderCurrentPaper();
+    }
+
+    // initialize
+    loadAllTrackers();
+    renderCurrentPaper();
+    updateProgressUI("GS1");
+
+    document.getElementById("resetPaperBtn").addEventListener("click", resetCurrentPaper);
+    document.getElementById("applyGlobalDateBtn").addEventListener("click", applyGlobalDateToPaper);
+    document.querySelectorAll(".paper-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchPaper(btn.getAttribute("data-paper")));
+    });
+</script>
+</body>
+</html>
+```
